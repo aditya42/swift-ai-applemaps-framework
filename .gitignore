@@ -1,0 +1,32 @@
+# Xcode
+DerivedData/
+build/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.xcscmblueprint
+
+# Generated project
+AppleMapsAITests.xcodeproj/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Package.resolved
+
+# Test output
+TestResults/
+test-results/
+*.xcresult
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store

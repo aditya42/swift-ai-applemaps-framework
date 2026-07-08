@@ -1,0 +1,31 @@
+{
+  "scenarios": [
+    {
+      "id": "search-apple-park",
+      "type": "search",
+      "query": "Apple Park Cupertino",
+      "origin": null,
+      "destination": "Apple Park Cupertino",
+      "expectedResultHint": "Apple Park",
+      "priority": "smoke"
+    },
+    {
+      "id": "search-golden-gate-bridge",
+      "type": "search",
+      "query": "Golden Gate Bridge",
+      "origin": null,
+      "destination": "Golden Gate Bridge",
+      "expectedResultHint": "Golden Gate Bridge",
+      "priority": "regression"
+    },
+    {
+      "id": "route-sfo-to-apple-park",
+      "type": "route",
+      "query": "Apple Park Cupertino",
+      "origin": "San Francisco International Airport",
+      "destination": "Apple Park Cupertino",
+      "expectedResultHint": "Directions",
+      "priority": "regression"
+    }
+  ]
+}

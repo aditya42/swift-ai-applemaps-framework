@@ -1,0 +1,53 @@
+name: AppleMapsAITests
+options:
+  minimumXcodeGenVersion: 2.39.0
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    IPHONEOS_DEPLOYMENT_TARGET: 17.0
+    ENABLE_TESTABILITY: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+targets:
+  MapsUITestHost:
+    type: application
+    platform: iOS
+    sources:
+      - path: MapsUITestHost
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.applemapsuitesthost
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Maps UI Test Host
+        TARGETED_DEVICE_FAMILY: "1"
+  MapsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: MapsUITests
+    dependencies:
+      - target: MapsUITestHost
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.applemapsuitesthost.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: MapsUITestHost
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  MapsUITests:
+    build:
+      targets:
+        MapsUITestHost: all
+        MapsUITests: all
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - name: MapsUITests
+          parallelizable: false
+          randomExecutionOrder: false

@@ -1,0 +1,66 @@
+name: Apple Maps Swift AI UI Tests
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      run_maps_network_tests:
+        description: "Run Apple Maps network-dependent search/route tests"
+        required: false
+        default: "false"
+      run_ai_scenario_tests:
+        description: "Run live AI scenario generation tests"
+        required: false
+        default: "false"
+      simulator_name:
+        description: "iOS Simulator name"
+        required: false
+        default: "iPhone 16"
+
+permissions:
+  contents: read
+
+jobs:
+  xcode-ui-tests:
+    name: Xcode UI Tests
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      SIMULATOR_NAME: ${{ github.event.inputs.simulator_name || 'iPhone 16' }}
+      RUN_MAPS_NETWORK_TESTS: ${{ github.event.inputs.run_maps_network_tests || 'false' }}
+      AI_SCENARIO_TESTS: ${{ github.event.inputs.run_ai_scenario_tests || 'false' }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: gpt-5.5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: List available simulators
+        run: xcrun simctl list devices available
+
+      - name: Run UI tests
+        run: |
+          mkdir -p TestResults
+          xcodebuild test \
+            -project AppleMapsAITests.xcodeproj \
+            -scheme MapsUITests \
+            -destination "platform=iOS Simulator,name=${SIMULATOR_NAME},OS=latest" \
+            -resultBundlePath TestResults/MapsUITests.xcresult
+
+      - name: Upload xcresult
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MapsUITests-xcresult
+          path: TestResults/MapsUITests.xcresult
+          if-no-files-found: ignore
