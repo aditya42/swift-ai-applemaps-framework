@@ -1,6 +1,6 @@
 # Swift AI UI Test Framework for Apple Maps
 
-A GitHub-ready **Swift + XCUITest** framework for automating Apple Maps UI flows on iOS simulators. It includes a Page Object style test architecture, deterministic JSON scenarios, optional AI-generated test scenarios, screenshots/attachments, simulator scripts, and GitHub Actions CI.
+**Swift + XCUITest** framework for automating Apple Maps UI flows on iOS simulators. It includes a Page Object style test architecture, deterministic JSON scenarios, optional AI-generated test scenarios, screenshots/attachments, simulator scripts, and GitHub Actions CI.
 
 > This framework tests the Apple Maps system app using `XCUIApplication(bundleIdentifier: "com.apple.Maps")`. A small host app is included only to satisfy the Xcode UI test target structure.
 
