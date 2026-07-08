@@ -18,6 +18,7 @@ open: bootstrap
 
 test-smoke: bootstrap
 	mkdir -p TestResults
+    rm -rf TestResults/MapsUITests.xcresult
 	RUN_MAPS_NETWORK_TESTS=false AI_SCENARIO_TESTS=false xcodebuild test \
 		-project $(PROJECT_NAME).xcodeproj \
 		-scheme $(SCHEME) \
@@ -26,6 +27,7 @@ test-smoke: bootstrap
 
 test-full: bootstrap
 	mkdir -p TestResults
+    rm -rf TestResults/MapsUITests.xcresult
 	RUN_MAPS_NETWORK_TESTS=$${RUN_MAPS_NETWORK_TESTS:-true} xcodebuild test \
 		-project $(PROJECT_NAME).xcodeproj \
 		-scheme $(SCHEME) \
